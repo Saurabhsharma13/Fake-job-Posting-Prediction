@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Job Detector – AI Powered</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Fake Job <span>Detector</span></h1>
+    <p>AI-powered analysis to identify fraudulent job postings instantly</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Input Card -->
+    <div class="card">
+      <h2>Paste the Job Posting</h2>
+      <textarea
+        id="jobText"
+        placeholder="Paste the full job posting here — include job title, company name, description, salary, requirements, contact details, etc."
+      ></textarea>
+      <button class="btn-analyze" id="analyzeBtn">Analyze Job Posting</button>
+    </div>
+
+    <!-- Spinner -->
+    <div class="spinner" id="spinner">
+      <div class="spinner-ring"></div>
+      <p>Analyzing with AI...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-box" id="errorBox" style="display:none;margin-bottom:20px;"></div>
+
+    <!-- Result Card -->
+    <div class="card" id="result">
+
+      <!-- Verdict Banner -->
+      <div class="verdict-banner" id="verdictBanner">
+        <div class="verdict-icon" id="verdictIcon"></div>
+        <div class="verdict-text">
+          <h3 id="verdictTitle"></h3>
+          <p id="verdictSub"></p>
+        </div>
+      </div>
+
+      <!-- Confidence Bar -->
+      <div class="confidence-section">
+        <div class="confidence-label">
+          <span>Confidence Score</span>
+          <span id="confidencePct">0%</span>
+        </div>
+        <div class="confidence-bar-bg">
+          <div class="confidence-bar-fill" id="confidenceBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Flags Grid -->
+      <div class="flags-grid">
+        <div class="flags-box red">
+          <h4>Red Flags</h4>
+          <div id="redFlagsList"></div>
+        </div>
+        <div class="flags-box green">
+          <h4>Positive Signals</h4>
+          <div id="positiveList"></div>
+        </div>
+      </div>
+
+      <!-- Explanation -->
+      <div class="explanation-box">
+        <h4>AI Explanation</h4>
+        <p id="explanationText"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+   &nbsp; Always verify jobs through official company websites
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
